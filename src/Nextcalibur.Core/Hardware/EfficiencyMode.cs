@@ -121,13 +121,16 @@ public static class IdleLoadPicker
     public const int MostPerScan = 3;
 
     /// <summary>
-    /// Where the automatic side works (the owner's ask of 28 December 2026):
-    /// in the modes chosen to save power, and on battery in any. Plugged in
-    /// with Gaming or Performance on, nothing is slowed down but what the
-    /// person picked.
+    /// Whether the automatic side works in a mode (the owner's rule of 28
+    /// December 2026): Power Saver and Balanced each by its own switch, and
+    /// never in Gaming, Performance or on a plan that is none of the modes'.
     /// </summary>
-    public static bool AppliesIn(Power.SystemMode? mode, bool onBattery) =>
-        onBattery || mode is Power.SystemMode.Office or Power.SystemMode.Balanced;
+    public static bool AppliesIn(Power.SystemMode? mode, bool inPowerSaver, bool inBalanced) => mode switch
+    {
+        Power.SystemMode.Office => inPowerSaver,
+        Power.SystemMode.Balanced => inBalanced,
+        _ => false,
+    };
 
     /// <summary>The names to put into Efficiency mode now, given this scan and the one before it.</summary>
     public static IReadOnlyList<string> Choose(

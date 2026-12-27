@@ -15,13 +15,13 @@ namespace Nextcalibur.App;
 /// or security software - the same rules as the ceiling test's list. The
 /// picked ones are set again at every start and whenever they start again.
 ///
-/// The automatic side (the owner's ask of 14 October 2026), off until
-/// switched on: every quarter of an hour, only while nobody has touched the
+/// The automatic side (the owner's ask of 14 October 2026), by a switch for
+/// each mode it may work in - Power Saver, on at first, and Balanced: every quarter of an hour, only while nobody has touched the
 /// machine for a few minutes and nothing is full screen, a five-second scan
 /// on a low-priority thread; a background program busy on two such scans in
 /// a row is put into Efficiency mode (<see cref="IdleLoadPicker"/>) - never one
 /// with a window or doing real work, and out again as soon as it opens one.
-/// Only in Power Saver and Balanced, and on battery in any mode. One
+/// Never in Gaming or Performance. One
 /// the person unticks is never added again.
 /// </summary>
 public partial class MainWindow
@@ -30,7 +30,6 @@ public partial class MainWindow
     private static readonly TimeSpan AutoScanAfterIdle = TimeSpan.FromMinutes(3);
 
     private StackPanel? _idleLoadRows;
-    private ToggleButton? _idleLoadAuto;
     private IReadOnlyList<RunningItem> _idleLoadFound = [];
     private DateTime? _idleLoadScannedAt;
     private IReadOnlyList<RunningItem> _autoScanPrevious = [];
@@ -66,20 +65,10 @@ public partial class MainWindow
                 }
             };
 
-        _idleLoadAuto = FindName("SettingIdleLoadAuto") as ToggleButton;
-        if (_idleLoadAuto is not null)
-        {
-            _idleLoadAuto.IsChecked = _settings.EfficiencyModeAuto;
-            _idleLoadAuto.Click += (_, _) =>
-            {
-                _settings.EfficiencyModeAuto = _idleLoadAuto.IsChecked == true;
-                _settings.Save();
-                _autoScanPrevious = [];
-                _autoScannedAt = DateTime.MinValue;
-                Log.Info("idle-load", "Automatic Efficiency mode " + (_settings.EfficiencyModeAuto ? "on" : "off"));
-                Audit("efficiency-mode-auto", _settings.EfficiencyModeAuto ? "on" : "off");
-            };
-        }
+        WireAutoSwitch("SettingIdleLoadAutoOffice", SystemMode.Office,
+            () => _settings.EfficiencyModeAutoPowerSaver, on => _settings.EfficiencyModeAutoPowerSaver = on);
+        WireAutoSwitch("SettingIdleLoadAutoBalanced", SystemMode.Balanced,
+            () => _settings.EfficiencyModeAutoBalanced, on => _settings.EfficiencyModeAutoBalanced = on);
 
         if (_settings.EfficiencyModeAutoRules < 1)
         {
@@ -90,6 +79,24 @@ public partial class MainWindow
 
         RefreshIdleLoadRows();
         ApplyEfficiencyModes();
+    }
+
+    /// <summary>One mode's own switch: it says that mode's setting, whichever mode is on.</summary>
+    private void WireAutoSwitch(string name, SystemMode mode, Func<bool> read, Action<bool> write)
+    {
+        if (FindName(name) is not ToggleButton box) return;
+        box.IsChecked = read();
+        box.Click += (_, _) =>
+        {
+            var on = box.IsChecked == true;
+            write(on);
+            _settings.Save();
+            _autoScanPrevious = [];
+            _autoScannedAt = DateTime.MinValue;
+            Log.Info("idle-load", $"Automatic Efficiency mode {(on ? "on" : "off")} in {mode}");
+            Audit("efficiency-mode-auto", on ? "on" : "off", ("mode", mode.ToString()));
+            MatchAutoPicksToMode();
+        };
     }
 
     private void RefreshIdleLoadRows()
@@ -184,25 +191,25 @@ public partial class MainWindow
     }
 
     /// <summary>
-    /// After every change of mode or of the power source: into Gaming or
-    /// Performance on the charger, what the scan added runs at full speed at
-    /// once - it stays on the list, and is slowed again back in a saving mode.
+    /// After every change of mode or of a mode's switch: where the automatic
+    /// side does not work, what the scan added runs at full speed at once - it
+    /// stays on the list, and is slowed again back in a mode where it works.
     /// </summary>
     private void MatchAutoPicksToMode()
     {
-        var apply = IdleLoadPicker.AppliesIn(_currentMode, _onBattery);
+        var apply = IdleLoadPicker.AppliesIn(_currentMode, _settings.EfficiencyModeAutoPowerSaver, _settings.EfficiencyModeAutoBalanced);
         if (apply == _autoPicksApply) return;
         _autoPicksApply = apply;
         _efficiencyAppliedAt = DateTime.MinValue;
         if (apply || _settings.EfficiencyModeAutoAdded.Count == 0) return;
         foreach (var program in _settings.EfficiencyModeAutoAdded) EfficiencyMode.SetByName(program, false);
-        Log.Info("idle-load", $"{_currentMode?.ToString() ?? "No"} mode, plugged in: the automatic picks run at full speed");
+        Log.Info("idle-load", $"{_currentMode?.ToString() ?? "No"} mode: the automatic picks run at full speed");
     }
 
     /// <summary>From the slow timer: the automatic scan, when it is time and nobody is using the machine.</summary>
     private async void AutoEfficiencyTick()
     {
-        if (!_settings.EfficiencyModeAuto || _autoPicksApply != true || _autoScanRunning || CeilingTestRunning) return;
+        if (_autoPicksApply != true || _autoScanRunning || CeilingTestRunning) return;
         if (DateTime.UtcNow - _autoScannedAt < AutoScanEvery) return;
         if (UserPresence.SinceLastInput() < AutoScanAfterIdle || NoticeGate.ShouldWait || _cooling.Engaged) return;
 

@@ -2013,20 +2013,22 @@
                                         </Grid>
                                         <Border Height="1" Background="{DynamicResource Line}" Margin="0,5" />
                                         <!-- The same, by itself now and then while nobody uses the machine -->
-                                        <Grid Margin="0,3">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                                <TextBlock Text="{DynamicResource S.Settings.IdleLoadAutoTitle}" FontSize="12" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource Ink}" />
-                                                <TextBlock Text="{DynamicResource S.Settings.IdleLoadAutoDesc}" TextWrapping="Wrap"
-                                                           Style="{DynamicResource StatusTextStyle}" Margin="0,2,0,0" />
-                                            </StackPanel>
-                                            <ToggleButton x:Name="SettingIdleLoadAuto" Grid.Column="1"
-                                                          Style="{DynamicResource Pill}" VerticalAlignment="Center" />
-                                        </Grid>
+                                        <StackPanel Margin="0,3">
+                                            <TextBlock Text="{DynamicResource S.Settings.IdleLoadAutoTitle}" FontSize="12" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource Ink}" />
+                                            <TextBlock Text="{DynamicResource S.Settings.IdleLoadAutoDesc}" TextWrapping="Wrap"
+                                                       Style="{DynamicResource StatusTextStyle}" Margin="0,2,0,4" />
+                                            <DockPanel Margin="0,3">
+                                                <ToggleButton x:Name="SettingIdleLoadAutoOffice" DockPanel.Dock="Right" Style="{DynamicResource Pill}"
+                                                              AutomationProperties.Name="{DynamicResource S.System.Office}" />
+                                                <TextBlock Text="{DynamicResource S.System.Office}" FontSize="12" Foreground="{DynamicResource Ink}" VerticalAlignment="Center" />
+                                            </DockPanel>
+                                            <DockPanel Margin="0,3">
+                                                <ToggleButton x:Name="SettingIdleLoadAutoBalanced" DockPanel.Dock="Right" Style="{DynamicResource Pill}"
+                                                              AutomationProperties.Name="{DynamicResource S.System.Balanced}" />
+                                                <TextBlock Text="{DynamicResource S.System.Balanced}" FontSize="12" Foreground="{DynamicResource Ink}" VerticalAlignment="Center" />
+                                            </DockPanel>
+                                        </StackPanel>
                                         <Border Height="1" Background="{DynamicResource Line}" Margin="0,5" />
                                         <StackPanel x:Name="IdleLoadRows" />
                                     </StackPanel>
