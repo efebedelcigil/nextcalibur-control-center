@@ -14,15 +14,23 @@ public class IdleLoadPickerTests
         Assert.Equal(["Updater"], IdleLoadPicker.Choose([Bg("Updater", 2)], [Bg("Updater", 3)], [], []));
 
     [Theory]
-    [InlineData(SystemMode.Office, false, true)]
-    [InlineData(SystemMode.Balanced, false, true)]
-    [InlineData(SystemMode.Gaming, false, false)]
-    [InlineData(SystemMode.Performance, false, false)]
-    [InlineData(null, false, false)]
-    [InlineData(SystemMode.Gaming, true, true)]
-    [InlineData(null, true, true)]
-    public void Works_in_the_saving_modes_and_on_battery(SystemMode? mode, bool onBattery, bool works) =>
-        Assert.Equal(works, IdleLoadPicker.AppliesIn(mode, onBattery));
+    [InlineData(SystemMode.Office, true, false, true)]
+    [InlineData(SystemMode.Office, false, true, false)]
+    [InlineData(SystemMode.Balanced, true, false, false)]
+    [InlineData(SystemMode.Balanced, false, true, true)]
+    [InlineData(SystemMode.Gaming, true, true, false)]
+    [InlineData(SystemMode.Performance, true, true, false)]
+    [InlineData(null, true, true, false)]
+    public void Each_saving_mode_by_its_own_switch_and_never_in_the_fast_ones(SystemMode? mode, bool inPowerSaver, bool inBalanced, bool works) =>
+        Assert.Equal(works, IdleLoadPicker.AppliesIn(mode, inPowerSaver, inBalanced));
+
+    [Fact]
+    public void Power_Saver_starts_on_and_Balanced_off()
+    {
+        var fresh = new Nextcalibur.Core.Configuration.AppSettings();
+        Assert.True(fresh.EfficiencyModeAutoPowerSaver);
+        Assert.False(fresh.EfficiencyModeAutoBalanced);
+    }
 
     [Fact]
     public void Busy_once_is_not() =>

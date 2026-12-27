@@ -87,11 +87,13 @@ public sealed class AppSettings
     public List<string> EfficiencyModePrograms { get; set; } = new();
 
     /// <summary>
-    /// Looking for programs busy at idle by itself, now and then, and putting
-    /// them into Efficiency mode (the owner's ask of 14 October 2026). Off
-    /// until switched on.
+    /// Whether programs busy while nobody uses the machine are found and put
+    /// into Efficiency mode by themselves, for each mode it may work in (the
+    /// owner's choice, 28 December 2026: on in Power Saver, off in Balanced,
+    /// never in the others). Changing the mode changes neither.
     /// </summary>
-    public bool EfficiencyModeAuto { get; set; }
+    public bool EfficiencyModeAutoPowerSaver { get; set; } = true;
+    public bool EfficiencyModeAutoBalanced { get; set; }
 
     /// <summary>
     /// The rules the automatic scan picked by. Below 1 they were wrong - a

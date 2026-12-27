@@ -1303,7 +1303,6 @@ public partial class MainWindow : Window
                 if (_settings.ModeOnBattery is null || !_support.AllowsWrites || OnForeignPlan)
                 {
                     RefreshModeStatus(_currentMode);
-                    MatchAutoPicksToMode();
                     return;
                 }
 

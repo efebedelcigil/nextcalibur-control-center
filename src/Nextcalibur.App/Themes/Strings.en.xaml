@@ -874,7 +874,7 @@ Answer "No" and this program is not asked about again. The rule can be changed o
     <!-- 0.7: battery report, automatic Efficiency mode, readable reasons -->
     <sys:String x:Key="S.IdleLoad.RowAuto">{0} (added automatically)</sys:String>
     <sys:String x:Key="S.Settings.IdleLoadAutoTitle">Find them automatically</sys:String>
-    <sys:String x:Key="S.Settings.IdleLoadAutoDesc">In Power Saver, Balanced and on battery: while you are away, a short scan every 15 minutes adds programs that stay busy. Never one with a window or doing real work; one you untick stays out.</sys:String>
+    <sys:String x:Key="S.Settings.IdleLoadAutoDesc">While you are away, a short scan every 15 minutes adds programs that stay busy. Never one with a window or doing real work; one you untick stays out. Chosen for each mode; never in Gaming or Performance.</sys:String>
     <sys:String x:Key="S.Settings.BatteryReportTitle">Battery report</sys:String>
     <sys:String x:Key="S.Settings.BatteryReportDesc">Windows' own report on how worn the battery is. Opened in your browser; nothing is sent.</sys:String>
     <sys:String x:Key="S.Settings.BatteryReportButton">Show report</sys:String>

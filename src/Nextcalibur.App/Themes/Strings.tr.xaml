@@ -872,7 +872,7 @@
     <!-- 0.7: battery report, automatic Efficiency mode, readable reasons -->
     <sys:String x:Key="S.IdleLoad.RowAuto">{0} (otomatik eklendi)</sys:String>
     <sys:String x:Key="S.Settings.IdleLoadAutoTitle">Otomatik bul</sys:String>
-    <sys:String x:Key="S.Settings.IdleLoadAutoDesc">Güç Tasarrufu, Dengeli ve pildeyken: siz yokken 15 dakikada bir kısa bir tarama, sürekli meşgul kalan programları ekler. Penceresi olan ya da iş yapan program eklenmez; işaretini kaldırdığınız bir daha eklenmez.</sys:String>
+    <sys:String x:Key="S.Settings.IdleLoadAutoDesc">Siz yokken 15 dakikada bir kısa bir tarama, sürekli meşgul kalan programları ekler. Penceresi olan ya da iş yapan program eklenmez; işaretini kaldırdığınız bir daha eklenmez. Her mod için ayrı seçilir; Oyun ve Performans'ta hiç çalışmaz.</sys:String>
     <sys:String x:Key="S.Settings.BatteryReportTitle">Pil raporu</sys:String>
     <sys:String x:Key="S.Settings.BatteryReportDesc">Windows'un pilin ne kadar yıprandığını gösteren kendi raporu. Tarayıcınızda açılır; hiçbir yere gönderilmez.</sys:String>
     <sys:String x:Key="S.Settings.BatteryReportButton">Raporu göster</sys:String>
