@@ -266,6 +266,7 @@ public partial class MainWindow : Window
 
         _tray = new TrayPresence(this, _settings);
         Toasts.Balloon = (title, body) => _tray?.ShowMessage(title, body);
+        StartNotices();
         _tray.ExitRequested += (_, _) => Exit();
 
         // Said once, through the tray, because that is where this application

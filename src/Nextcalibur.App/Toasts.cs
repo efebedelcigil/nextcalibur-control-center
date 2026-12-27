@@ -25,14 +25,24 @@ public static class Toasts
     /// <param name="onButton">Called on the calling thread's dispatcher when the button is pressed.</param>
     public static bool TryShow(string title, string body, string buttonText, Action onButton)
     {
+        // In the window's list first, whatever becomes of the toast. A button
+        // that only closes the toast has nothing to do there.
+        var acts = buttonText != Strings.Get("S.Dialog.OK");
+        var notice = Notices.History.Add(title, body, acts ? buttonText : null, acts ? onButton : null);
+        void Press() => Notices.History.Use(notice);
+
         // During a game it waits; shown later, and if the toast cannot be
         // shown then, the tray's balloon says it instead.
         if (NoticeGate.Defer(title, body, () =>
             {
-                if (!Show(title, body, buttonText, onButton)) Balloon?.Invoke(title, body);
+                if (Show(title, body, buttonText, Press)) return;
+                Notices.ToastFailed(title);
+                Balloon?.Invoke(title, body);
             }))
             return true;
-        return Show(title, body, buttonText, onButton);
+        if (Show(title, body, buttonText, Press)) return true;
+        Notices.ToastFailed(title);
+        return false;
     }
 
     /// <summary>The tray's balloon, for a toast that waited and then could not be shown.</summary>

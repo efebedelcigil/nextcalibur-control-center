@@ -67,6 +67,9 @@
     <sys:String x:Key="S.Caption.ThemeDark">Dark theme</sys:String>
     <sys:String x:Key="S.Caption.ThemeLight">Light theme</sys:String>
     <sys:String x:Key="S.Caption.ThemeSystem">Follow Windows theme</sys:String>
+    <sys:String x:Key="S.Caption.Notices">Notifications</sys:String>
+    <sys:String x:Key="S.Notices.Clear">Clear</sys:String>
+    <sys:String x:Key="S.Notices.Empty">Nothing yet. What Nextcalibur tells you through Windows is listed here too, until it restarts.</sys:String>
     <sys:String x:Key="S.Caption.Tour">Take the tour</sys:String>
     <sys:String x:Key="S.Caption.Minimise">Minimise</sys:String>
     <sys:String x:Key="S.Caption.HideToTray">Hide to tray</sys:String>
@@ -719,6 +722,8 @@ Answer "No" and this program is not asked about again. The rule can be changed o
     <sys:String x:Key="S.Tour.Step.TitleBar.Body">Drag anywhere on it to move the window. The window has one fixed size, so there is nothing to resize.</sys:String>
     <sys:String x:Key="S.Tour.Step.ThemeSwitch.Title">Dark, light, or Windows' choice</sys:String>
     <sys:String x:Key="S.Tour.Step.ThemeSwitch.Body">Three looks: dark, light, or follow whatever Windows is set to. The choice is remembered.</sys:String>
+    <sys:String x:Key="S.Tour.Step.NoticesButton.Title">Notifications</sys:String>
+    <sys:String x:Key="S.Tour.Step.NoticesButton.Body">What Nextcalibur told you through Windows since it started, newest first. If a notification had a button, it can be pressed here too.</sys:String>
     <sys:String x:Key="S.Tour.Step.MinimiseButton.Title">Minimise</sys:String>
     <sys:String x:Key="S.Tour.Step.MinimiseButton.Body">Sends the window to the taskbar. Nextcalibur keeps running exactly as before; click the taskbar button to bring it back.</sys:String>
     <sys:String x:Key="S.Tour.Step.HideToTrayButton.Title">Hide to the tray</sys:String>

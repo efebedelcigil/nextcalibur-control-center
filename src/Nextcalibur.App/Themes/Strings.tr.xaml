@@ -65,6 +65,9 @@
     <sys:String x:Key="S.Caption.ThemeDark">Koyu tema</sys:String>
     <sys:String x:Key="S.Caption.ThemeLight">Açık tema</sys:String>
     <sys:String x:Key="S.Caption.ThemeSystem">Windows temasını izle</sys:String>
+    <sys:String x:Key="S.Caption.Notices">Bildirimler</sys:String>
+    <sys:String x:Key="S.Notices.Clear">Temizle</sys:String>
+    <sys:String x:Key="S.Notices.Empty">Henüz bildirim yok. Nextcalibur'un Windows üzerinden söyledikleri, yeniden başlayana kadar burada da durur.</sys:String>
     <sys:String x:Key="S.Caption.Tour">Turu başlat</sys:String>
     <sys:String x:Key="S.Caption.Minimise">Simge durumuna küçült</sys:String>
     <sys:String x:Key="S.Caption.HideToTray">Tepsiye gizle</sys:String>
@@ -717,6 +720,8 @@
     <sys:String x:Key="S.Tour.Step.TitleBar.Body">Pencereyi taşımak için herhangi bir yerinden sürükleyin. Pencerenin tek bir sabit boyutu vardır; yeniden boyutlandırılacak bir şey yoktur.</sys:String>
     <sys:String x:Key="S.Tour.Step.ThemeSwitch.Title">Koyu, açık veya Windows'un seçimi</sys:String>
     <sys:String x:Key="S.Tour.Step.ThemeSwitch.Body">Üç görünüm: koyu, açık veya Windows ne seçtiyse o. Seçim hatırlanır.</sys:String>
+    <sys:String x:Key="S.Tour.Step.NoticesButton.Title">Bildirimler</sys:String>
+    <sys:String x:Key="S.Tour.Step.NoticesButton.Body">Nextcalibur'un açıldığından beri Windows üzerinden söyledikleri, en yenisi üstte. Bildirimin düğmesi varsa buradan da basılabilir.</sys:String>
     <sys:String x:Key="S.Tour.Step.MinimiseButton.Title">Simge durumuna küçült</sys:String>
     <sys:String x:Key="S.Tour.Step.MinimiseButton.Body">Pencereyi görev çubuğuna gönderir. Nextcalibur olduğu gibi çalışmaya devam eder; geri getirmek için görev çubuğundaki düğmeye tıklayın.</sys:String>
     <sys:String x:Key="S.Tour.Step.HideToTrayButton.Title">Tepsiye gizle</sys:String>
