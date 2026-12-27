@@ -19,8 +19,9 @@ namespace Nextcalibur.App;
 /// switched on: every quarter of an hour, only while nobody has touched the
 /// machine for a few minutes and nothing is full screen, a five-second scan
 /// on a low-priority thread; a background program busy on two such scans in
-/// a row is put into Efficiency mode (<see cref="IdleLoadPicker"/>). One the
-/// person unticks is never added again.
+/// a row is put into Efficiency mode (<see cref="IdleLoadPicker"/>) - never one
+/// with a window or doing real work, and out again as soon as it opens one. One
+/// the person unticks is never added again.
 /// </summary>
 public partial class MainWindow
 {
@@ -76,6 +77,13 @@ public partial class MainWindow
             };
         }
 
+        if (_settings.EfficiencyModeAutoRules < 1)
+        {
+            foreach (var program in _settings.EfficiencyModeAutoAdded.ToList()) SetEfficiency(program, on: false, byHand: false);
+            _settings.EfficiencyModeAutoRules = 1;
+            _settings.Save();
+        }
+
         RefreshIdleLoadRows();
         ApplyEfficiencyModes();
     }
@@ -127,7 +135,11 @@ public partial class MainWindow
         var comparer = StringComparer.OrdinalIgnoreCase;
         if (on && !_settings.EfficiencyModePrograms.Contains(program, comparer))
             _settings.EfficiencyModePrograms.Add(program);
-        if (!on) _settings.EfficiencyModePrograms.RemoveAll(p => comparer.Equals(p, program));
+        if (!on)
+        {
+            _settings.EfficiencyModePrograms.RemoveAll(p => comparer.Equals(p, program));
+            _settings.EfficiencyModeAutoAdded.RemoveAll(p => comparer.Equals(p, program));
+        }
 
         if (byHand)
         {
@@ -152,9 +164,16 @@ public partial class MainWindow
     private void ApplyEfficiencyModes()
     {
         if (_settings.EfficiencyModePrograms.Count == 0 || DateTime.UtcNow - _efficiencyAppliedAt < TimeSpan.FromMinutes(1)) return;
+        _efficiencyAppliedAt = DateTime.UtcNow;
+        // One the scan added and that has a window now is being used: out of
+        // Efficiency mode at once, whatever is full screen - it may be that one.
+        // The person's own picks stay as they were picked.
+        var inUse = _settings.EfficiencyModeAutoAdded.Where(EfficiencyMode.HasWindow).ToList();
+        foreach (var program in inUse) SetEfficiency(program, on: false, byHand: false);
+        if (inUse.Count > 0) RefreshIdleLoadRows();
+
         // During a game nothing new is looked for; what is already set stays set.
         if (NoticeGate.ShouldWait) return;
-        _efficiencyAppliedAt = DateTime.UtcNow;
         foreach (var program in _settings.EfficiencyModePrograms) EfficiencyMode.SetByName(program, true);
     }
 

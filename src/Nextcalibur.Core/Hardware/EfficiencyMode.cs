@@ -25,7 +25,9 @@ public static class EfficiencyMode
             var state = new PowerThrottlingState
             {
                 Version = 1,
-                ControlMask = ExecutionSpeed | IgnoreTimerResolution,
+                // Off is nothing controlled - Windows decides again. Controlled
+                // with the state off would be "never throttle this one".
+                ControlMask = on ? ExecutionSpeed | IgnoreTimerResolution : 0,
                 StateMask = on ? ExecutionSpeed | IgnoreTimerResolution : 0,
             };
             var ok = SetProcessInformation(handle, ProcessPowerThrottling, ref state, Marshal.SizeOf<PowerThrottlingState>());
@@ -50,6 +52,21 @@ public static class EfficiencyMode
             }
         }
         return changed;
+    }
+
+    /// <summary>Whether any process by this name has a window: then somebody uses the program.</summary>
+    public static bool HasWindow(string processName)
+    {
+        var found = false;
+        foreach (var p in Process.GetProcessesByName(processName))
+        {
+            using (p)
+            {
+                try { found |= p.MainWindowHandle != IntPtr.Zero; }
+                catch (InvalidOperationException) { }   // gone in between
+            }
+        }
+        return found;
     }
 
     private const int ProcessPowerThrottling = 4;
@@ -92,24 +109,48 @@ public static class IdleLoadPicker
     /// <summary>Share of the whole processor (all threads) a program must hold on both scans.</summary>
     public const double AutoCpuPercent = 1.0;
 
+    /// <summary>
+    /// From this many cores on, all its processes together, a program is
+    /// working - a computation, an export, a build left running - and slowing
+    /// it down is the last thing its owner wants. One that does it for nothing
+    /// is <see cref="RunawayWatch"/>'s to name.
+    /// </summary>
+    public const double AutoWorkCores = 0.5;
+
     /// <summary>At most this many programs are added by one scan.</summary>
     public const int MostPerScan = 3;
 
     /// <summary>The names to put into Efficiency mode now, given this scan and the one before it.</summary>
     public static IReadOnlyList<string> Choose(
         IEnumerable<RunningItem> previous, IEnumerable<RunningItem> now,
-        IEnumerable<string> alreadyOn, IEnumerable<string> excluded)
+        IEnumerable<string> alreadyOn, IEnumerable<string> excluded, int? processors = null)
     {
-        static IEnumerable<(string Name, double Cpu)> Busy(IEnumerable<RunningItem> items) =>
-            items.Where(i => i.Kind == RunningKind.Background && i.CpuPercent >= AutoCpuPercent)
-                 .Select(i => (Name: Power.ProgramRules.Normalise(i.Name), Cpu: i.CpuPercent))
-                 .Where(i => i.Name is not null)
-                 .Select(i => (i.Name!, i.Cpu));
+        previous = previous.ToList();
+        now = now.ToList();
+        var work = AutoWorkCores / (processors ?? Environment.ProcessorCount) * 100;
 
-        var skip = new HashSet<string>(alreadyOn.Concat(excluded), StringComparer.OrdinalIgnoreCase);
-        var before = new HashSet<string>(Busy(previous).Select(b => b.Name), StringComparer.OrdinalIgnoreCase);
+        // Judged by the program, not the process: Efficiency mode is set on
+        // every process by the name, so a window on one, or work spread over
+        // several, counts for all of them.
+        static IEnumerable<IGrouping<string, RunningItem>> Programs(IEnumerable<RunningItem> items) =>
+            items.Where(i => i.Kind != RunningKind.Service)
+                 .Select(i => (Name: Power.ProgramRules.Normalise(i.Name), Item: i))
+                 .Where(i => i.Name is not null)
+                 .GroupBy(i => i.Name!, i => i.Item, StringComparer.OrdinalIgnoreCase);
+        var inUse = Programs(previous).Concat(Programs(now))
+            .Where(g => g.Any(i => i.Kind != RunningKind.Background) || g.Sum(i => i.CpuPercent) >= work)
+            .Select(g => g.Key);
+
+        static IEnumerable<(string Name, int Pid, double Cpu)> Busy(IEnumerable<RunningItem> items) =>
+            items.Where(i => i.Kind == RunningKind.Background && i.CpuPercent >= AutoCpuPercent)
+                 .Select(i => (Name: Power.ProgramRules.Normalise(i.Name), i.Pid, Cpu: i.CpuPercent))
+                 .Where(i => i.Name is not null)
+                 .Select(i => (i.Name!, i.Pid, i.Cpu));
+
+        var skip = new HashSet<string>(alreadyOn.Concat(excluded).Concat(inUse), StringComparer.OrdinalIgnoreCase);
+        var before = Busy(previous).Select(b => b.Pid).ToHashSet();
         return Busy(now)
-            .Where(b => before.Contains(b.Name) && !skip.Contains(b.Name)
+            .Where(b => before.Contains(b.Pid) && !skip.Contains(b.Name)
                         && !b.Name.Contains("Nextcalibur", StringComparison.OrdinalIgnoreCase))
             .GroupBy(b => b.Name, StringComparer.OrdinalIgnoreCase)
             .Select(g => (Name: g.Key, Cpu: g.Sum(x => x.Cpu)))

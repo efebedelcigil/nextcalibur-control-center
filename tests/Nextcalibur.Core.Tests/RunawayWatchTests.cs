@@ -52,6 +52,14 @@ public class RunawayWatchTests
     public void The_program_in_front_is_left_alone() =>
         Assert.Empty(Feed(new RunawayWatch(), Enumerable.Repeat(1.0, 20).ToArray(), pid: 100, foreground: 100));
 
+    // "Close it" is wrong advice for a virus scan (27 December 2026).
+    [Theory]
+    [InlineData("MsMpEng")]
+    [InlineData("TiWorker")]
+    [InlineData("SearchIndexer")]
+    public void Windows_own_work_is_not_named(string name) =>
+        Assert.Empty(Feed(new RunawayWatch(), Enumerable.Repeat(1.3, 20).ToArray(), name: name));
+
     [Fact]
     public void Programs_handled_elsewhere_are_left_to_it() =>
         Assert.Empty(Feed(new RunawayWatch(), Enumerable.Repeat(1.0, 20).ToArray(), name: "TextInputHost",
