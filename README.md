@@ -141,6 +141,7 @@ so a server that answers "not modified" sends no body.
 | A record of every risky change, and a restore point first | graphics mode, drivers, repairs, WinUtil, Win11Debloat: asked with "create a restore point first" ticked; the question, the answer, the restore point's number and what was done kept with their times, in a file only administrators can write and in Windows' event log |
 | Memory and every fixed drive | |
 | A guided tour | `?` in the title bar walks every page and every control, and ends at the tray |
+| Notifications in the window | a bell in the title bar with the number unread; what was said through Windows since the start, newest first, with the same button; held back during a game, still listed |
 | A Settings page | everything the tray menu has, kept in step with it; the language; start-up preference (tray or window); WinUtil, Win11Debloat (someone else's tool for the ads and suggestions inside Windows 11, opened like WinUtil after a question and a restore point offer), the laptop maker's driver page, the issues page, the privacy policy |
 | Tray icon, start with Windows, self-update, dependency update, a log | |
 | Dark, light or Windows' theme; the application's own dialogues | |

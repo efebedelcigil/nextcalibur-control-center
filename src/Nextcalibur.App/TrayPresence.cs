@@ -311,6 +311,7 @@ public sealed class TrayPresence : IDisposable
 
     public void ShowMessage(string title, string body)
     {
+        Notices.Said(title, body);
         if (NoticeGate.Defer(title, body, () => ShowBalloon(title, body))) return;
         ShowBalloon(title, body);
     }

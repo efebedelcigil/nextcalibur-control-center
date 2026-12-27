@@ -28,6 +28,9 @@
         <!-- Window Caption Icon: Hide to Tray (Chevron down into bar) -->
         <StreamGeometry x:Key="IconMinimiseToTray" po:Freeze="True">M 1,2 L 5,6 L 9,2 M 0,9 H 10</StreamGeometry>
 
+        <!-- Window Caption Icon: Notifications (bell) -->
+        <StreamGeometry x:Key="IconNotices" po:Freeze="True">M 0.5,7.5 H 9.5 M 2,7.5 V 4 A 3,3 0 0 1 8,4 V 7.5 M 4,10 H 6</StreamGeometry>
+
         <!-- Window Caption Icon: Tour (?) (§20) -->
         <StreamGeometry x:Key="IconTour" po:Freeze="True">M 2,3.5 A 3,3 0 0 1 8,3.5 C 8,5.2 5,5.2 5,6.8 M 5,9.2 L 5,9.21</StreamGeometry>
 
@@ -543,6 +546,31 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
+            <!-- What was said in notifications. Outside the title bar: a press in it would drag the window. -->
+            <Popup x:Name="NoticesPopup" PlacementTarget="{Binding ElementName=NoticesButton}" Placement="Bottom"
+                   HorizontalOffset="-150" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade"
+                   Closed="OnNoticesClosed">
+                <Border x:Name="NoticesPanel" Width="340" MaxHeight="400" Focusable="True" FocusVisualStyle="{x:Null}"
+                        PreviewKeyDown="OnNoticesKeyDown"
+                        Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}"
+                        BorderThickness="1" CornerRadius="6" SnapsToDevicePixels="True">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="14,9,10,9" MinHeight="24">
+                            <Button x:Name="NoticesClearButton" DockPanel.Dock="Right" Style="{DynamicResource DialogSecondaryButton}"
+                                    FontSize="11" Padding="10,3" MinWidth="0" Click="OnNoticesClear"
+                                    Content="{DynamicResource S.Notices.Clear}" />
+                            <TextBlock Text="{DynamicResource S.Caption.Notices}" Style="{DynamicResource StatusTextStyle}"
+                                       Foreground="{DynamicResource Ink}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <TextBlock x:Name="NoticesEmpty" DockPanel.Dock="Top" Text="{DynamicResource S.Notices.Empty}"
+                                   Style="{DynamicResource StatusTextStyle}" TextWrapping="Wrap" Margin="14,0,14,14" />
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel x:Name="NoticeRows" />
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </Popup>
+
             <!-- ================= TITLE BAR ================= -->
             <Grid x:Name="TitleBar" Grid.Row="0"
                   Background="{DynamicResource TitleBarBackground}"
@@ -565,7 +593,7 @@
                 </StackPanel>
 
                 <!-- Center/Right: Abstract Copper Circuit Header Artwork with Gradient Fade -->
-                <Viewbox Grid.Column="2" Stretch="UniformToFill" Width="360" Height="36"
+                <Viewbox Grid.Column="2" Stretch="UniformToFill" Width="316" Height="36"
                          HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0">
                     <Viewbox.OpacityMask>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
@@ -603,8 +631,19 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Right: Caption Buttons (Tour, Minimise, Hide to Tray, Close) (§20) -->
+                <!-- Right: Caption Buttons (Notifications, Tour, Minimise, Hide to Tray, Close) (§20) -->
                 <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Grid>
+                        <Button x:Name="NoticesButton" Style="{DynamicResource CaptionButton}" Click="OnNoticesClick"
+                                Tag="{DynamicResource IconNotices}" ToolTip="{DynamicResource S.Caption.Notices}"
+                                AutomationProperties.Name="{DynamicResource S.Caption.Notices}" />
+                        <Border x:Name="NoticesBadge" Visibility="Collapsed" IsHitTestVisible="False"
+                                Background="{DynamicResource Warn}" CornerRadius="7" MinWidth="14" Height="14" Padding="3,0"
+                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,5,5,0">
+                            <TextBlock x:Name="NoticesBadgeText" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold"
+                                       Foreground="{DynamicResource CardBackground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
                     <Button x:Name="TourButton" Style="{DynamicResource CaptionButton}" Click="OnTourClick"
                             Tag="{DynamicResource IconTour}" ToolTip="{DynamicResource S.Caption.Tour}" />
                     <Button x:Name="MinimiseButton" Style="{DynamicResource CaptionButton}" Click="OnMinimiseClick"

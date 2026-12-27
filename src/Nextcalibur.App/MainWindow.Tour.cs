@@ -66,6 +66,7 @@ public partial class MainWindow
         new TourStep("TourButton", TourPage.Any, "TourButton", "Window"),
         new TourStep("TitleBar", TourPage.Any, "TitleBar", "Window"),
         new TourStep("ThemeSwitch", TourPage.Any, "ThemeSwitch", "Window"),
+        new TourStep("NoticesButton", TourPage.Any, "NoticesButton", "Window"),
         new TourStep("MinimiseButton", TourPage.Any, "MinimiseButton", "Window"),
         new TourStep("HideToTrayButton", TourPage.Any, "HideToTrayButton", "Window"),
         new TourStep("CloseButton", TourPage.Any, "CloseButton", "Window"),
