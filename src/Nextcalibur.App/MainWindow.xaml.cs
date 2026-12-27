@@ -1043,6 +1043,7 @@ public partial class MainWindow : Window
         _currentMode = current;
         _modeUiReady = true;
         RefreshModeStatus(current);
+        MatchAutoPicksToMode();
 
         // The Power Mode cards follow the mode: what is allowed changed.
         if (PowerModeEfficiency is not null) LoadPowerModes();
@@ -1302,6 +1303,7 @@ public partial class MainWindow : Window
                 if (_settings.ModeOnBattery is null || !_support.AllowsWrites || OnForeignPlan)
                 {
                     RefreshModeStatus(_currentMode);
+                    MatchAutoPicksToMode();
                     return;
                 }
 

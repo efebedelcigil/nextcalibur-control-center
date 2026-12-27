@@ -120,6 +120,15 @@ public static class IdleLoadPicker
     /// <summary>At most this many programs are added by one scan.</summary>
     public const int MostPerScan = 3;
 
+    /// <summary>
+    /// Where the automatic side works (the owner's ask of 28 December 2026):
+    /// in the modes chosen to save power, and on battery in any. Plugged in
+    /// with Gaming or Performance on, nothing is slowed down but what the
+    /// person picked.
+    /// </summary>
+    public static bool AppliesIn(Power.SystemMode? mode, bool onBattery) =>
+        onBattery || mode is Power.SystemMode.Office or Power.SystemMode.Balanced;
+
     /// <summary>The names to put into Efficiency mode now, given this scan and the one before it.</summary>
     public static IReadOnlyList<string> Choose(
         IEnumerable<RunningItem> previous, IEnumerable<RunningItem> now,
