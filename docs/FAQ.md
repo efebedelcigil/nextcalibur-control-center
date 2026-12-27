@@ -46,11 +46,10 @@ Three kinds of thing, all of them in the open:
   mode's plan also gets its own processor settings - boost, energy
   preference, which cores work first, cooling policy, a floor that lets the
   processor rest - taken from Windows' own Power saver, Balanced and High
-  performance plans as Windows set them on that machine, read at every start, and a display timeout of "never" becomes ten minutes,
-  once. Every original is kept under `HKLM\SOFTWARE\Nextcalibur\PlanMarkers`
+  performance plans as Windows set them on that machine, read at every start. Every original is kept under `HKLM\SOFTWARE\Nextcalibur\PlanMarkers`
   and offered back at uninstall. The display and sleep timeouts you choose
   on the Settings page are written to the same plans the Control Panel
-  shows.
+  shows; Nextcalibur never changes them by itself.
 - *Firmware*: the thermal profile that goes with each mode - the same write
   the vendor makes - and, only when you ask for it and confirm, the graphics
   mode.

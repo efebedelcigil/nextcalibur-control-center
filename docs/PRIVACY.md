@@ -70,7 +70,7 @@ event named in its row.
   setup and every start, kept to compare one scan with the next.
 - **Power plan originals** - `HKLM\SOFTWARE\Nextcalibur\PlanMarkers`: the
   value each power plan setting had before Nextcalibur changed it (the
-  floor repair, the mode profile, a display timeout of never), so uninstall
+  floor repair, the mode profile and, up to 0.7.3, a display timeout of never), so uninstall
   can put it back. Numbers and plan identifiers only.
 - **Scheduled tasks** and, on a laptop the firmware interface exists on,
   the changes to Windows' power settings described in the README.
