@@ -90,7 +90,6 @@ public partial class MainWindow
                 Content = text, FontSize = 11, Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(0, 7, 0, 0),
                 HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
             };
-            button.SetResourceReference(StyleProperty, "DialogSecondaryButton");
             button.Click += (_, _) =>
             {
                 NoticesPopup.IsOpen = false;   // what it opens is not under the list
