@@ -173,7 +173,7 @@ public partial class MainWindow : Window
             _ => true
         };
         Loaded += OnLoaded;
-        ContentRendered += (_, _) => HasRendered = true;
+        ContentRendered += (_, _) => { HasRendered = true; StartingNotice.Done(); };
         StateChanged += OnStateChanged;
         Activated += (_, _) =>
         {

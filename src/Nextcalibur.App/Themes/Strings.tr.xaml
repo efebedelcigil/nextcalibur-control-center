@@ -32,6 +32,7 @@
     <sys:String x:Key="S.Tray.OpenLog">Günlük klasörünü aç</sys:String>
     <sys:String x:Key="S.Tray.Exit">Çıkış</sys:String>
     <sys:String x:Key="S.Tray.Tooltip">CPU {0}°C · GPU {1}°C · fan {2} rpm</sys:String>
+    <sys:String x:Key="S.Starting.Text">Nextcalibur açılıyor…</sys:String>
     <sys:String x:Key="S.Tray.TourBalloonTitle">Bu Nextcalibur'un tepsi simgesi</sys:String>
     <sys:String x:Key="S.Tray.TourBalloonBody">Menü için sağ tıklayın; pencereyi açmak için çift tıklayın.</sys:String>
 

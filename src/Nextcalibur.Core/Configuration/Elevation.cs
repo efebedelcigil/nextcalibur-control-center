@@ -63,6 +63,11 @@ public static class Elevation
         // the task's copy - gets that right too, or Windows only flashes its button.
         AllowSetForegroundWindow(AnyProcess);
 
+        // The icon pressed again while an earlier press is still being passed
+        // on: that one is enough. On a busy disk each of these took half a
+        // minute and started an elevated copy of its own (28 December 2026).
+        if (!tray && !viaTask && AnotherIsAsking("Nextcalibur.Opening", TimeSpan.FromSeconds(5), out _askingTurn)) return false;
+
         // The prompt-free way, when the tasks exist and point at this copy.
         if (!viaTask
             && TaskPointsAt(tray ? StartupTask : OpenTask, executablePath)
@@ -93,6 +98,40 @@ public static class Elevation
             // Declined. Nothing runs; nothing to clean up.
         }
         return false;
+    }
+
+    /// <summary>Held until this process ends, so the next press sees it.</summary>
+    private static Mutex? _askingTurn;
+
+    /// <summary>
+    /// True when another copy was passing on the same request and has done so.
+    /// The name can be taken by anything running as the account, so it is
+    /// waited for only so long: after that this copy asks for itself, and
+    /// nobody can keep the application from opening by holding it.
+    /// </summary>
+    internal static bool AnotherIsAsking(string name, TimeSpan atMost, out Mutex? turn)
+    {
+        turn = null;
+        try
+        {
+            var mutex = new Mutex(false, name);
+            bool waited = false, mine;
+            try
+            {
+                mine = mutex.WaitOne(0);
+                if (!mine) { waited = true; mine = mutex.WaitOne(atMost); }
+            }
+            catch (AbandonedMutexException) { mine = true; }   // it ended without letting go: it had asked
+
+            if (mine && !waited) { turn = mutex; return false; }
+            if (mine) mutex.ReleaseMutex();
+            mutex.Dispose();
+            return mine;
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or WaitHandleCannotBeOpenedException or IOException)
+        {
+            return false;
+        }
     }
 
     /// <summary>
