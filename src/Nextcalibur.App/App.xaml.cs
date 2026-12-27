@@ -336,10 +336,9 @@ public partial class App : Application
         }
 
         // Drawn by the processor, not the graphics card. A window this size with
-        // nothing moving gains nothing from the card, and for it Windows loaded
-        // the whole NVIDIA driver into this process: 30 MB, and a reason to keep
-        // awake a card this application is meant to let sleep. Measured on 28
-        // December 2026: nothing at rest either way, pages and scrolling as smooth.
+        // nothing moving gains nothing from the card, and drawing on it cost some
+        // 30 MB in this process. Measured on 28 December 2026: next to nothing at
+        // rest either way, pages and scrolling as smooth.
         System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
 
         var app = new App();
