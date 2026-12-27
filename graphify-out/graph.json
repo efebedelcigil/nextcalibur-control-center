@@ -64815,12 +64815,12 @@
     },
     {
       "id": "nuget_microsoft_net_test_sdk",
-      "label": "Microsoft.NET.Test.Sdk (18.11.0)",
+      "label": "Microsoft.NET.Test.Sdk (18.13.0)",
       "_origin": "ast",
       "community": 66,
       "community_name": "Nextcalibur.Core.csproj",
       "file_type": "code",
-      "norm_label": "microsoft.net.test.sdk (18.11.0)",
+      "norm_label": "microsoft.net.test.sdk (18.13.0)",
       "source_file": "tests/Nextcalibur.Core.Tests/Nextcalibur.Core.Tests.csproj",
       "source_location": null
     },
@@ -64848,12 +64848,12 @@
     },
     {
       "id": "nuget_velopack",
-      "label": "Velopack (1.2.0)",
+      "label": "Velopack (1.2.161)",
       "_origin": "ast",
       "community": 66,
       "community_name": "Nextcalibur.Core.csproj",
       "file_type": "code",
-      "norm_label": "velopack (1.2.0)",
+      "norm_label": "velopack (1.2.161)",
       "source_file": "src/Nextcalibur.App/Nextcalibur.App.csproj",
       "source_location": null
     },
@@ -64870,12 +64870,12 @@
     },
     {
       "id": "nuget_xunit_runner_visualstudio",
-      "label": "xunit.runner.visualstudio (4.0.1)",
+      "label": "xunit.runner.visualstudio (4.0.2)",
       "_origin": "ast",
       "community": 66,
       "community_name": "Nextcalibur.Core.csproj",
       "file_type": "code",
-      "norm_label": "xunit.runner.visualstudio (4.0.1)",
+      "norm_label": "xunit.runner.visualstudio (4.0.2)",
       "source_file": "tests/Nextcalibur.Core.Tests/Nextcalibur.Core.Tests.csproj",
       "source_location": null
     },
@@ -176861,5 +176861,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "879a7235a4eea67337385885a8a9805a5020896e"
+  "built_at_commit": "9e8da1aea525543b75eca51e3d457e16b12e62b8"
 }

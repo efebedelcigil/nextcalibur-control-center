@@ -1,9 +1,9 @@
-# Graph Report - nextcalibur-control-center  (2026-11-05)
+# Graph Report - nextcalibur-control-center  (2026-12-27)
 
 ## Corpus Check
 - 221 files · ~269,147 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 9 file(s) not represented in the graph (top: (none) 3, .wsb 2, .iss 1)
+- Unclassified: 10 file(s) not represented in the graph (top: (none) 4, .wsb 2, .iss 1)
 
 ## Summary
 - 3792 nodes · 8446 edges · 209 communities (175 shown, 34 thin omitted)
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `879a7235`
+- Built from commit: `9e8da1ae`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -507,7 +507,7 @@ Nodes (10): CreatedAt, RestorePointInfo, Sequence, DateTime, DllImport, RestoreP
 
 ### Community 66 - "Nextcalibur.Core.csproj"
 Cohesion: 0.11
-Nodes (14): net10.0-windows10.0.19041.0, Microsoft.NET.Test.Sdk (18.11.0), System.Diagnostics.EventLog (10.0.14), System.Management (10.0.14), Velopack (1.2.0), xunit (2.9.3), xunit.runner.visualstudio (4.0.1), Microsoft.NET.Sdk (+6 more)
+Nodes (14): net10.0-windows10.0.19041.0, Microsoft.NET.Test.Sdk (18.13.0), System.Diagnostics.EventLog (10.0.14), System.Management (10.0.14), Velopack (1.2.161), xunit (2.9.3), xunit.runner.visualstudio (4.0.2), Microsoft.NET.Sdk (+6 more)
 
 ### Community 67 - "BacklightKeyWatcher"
 Cohesion: 0.12
