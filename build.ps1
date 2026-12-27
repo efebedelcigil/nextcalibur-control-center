@@ -5,7 +5,7 @@
 #
 # Requires: .NET 10 SDK, and the Velopack CLI (dotnet tool install -g vpk)
 
-param([string]$Version = "0.7.5")
+param([string]$Version = "0.7.6")
 
 $ErrorActionPreference = 'Stop'
 $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
