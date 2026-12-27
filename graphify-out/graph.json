@@ -65375,12 +65375,12 @@
     },
     {
       "id": "nuget_system_diagnostics_eventlog",
-      "label": "System.Diagnostics.EventLog (10.0.16)",
+      "label": "System.Diagnostics.EventLog (11.0.1)",
       "_origin": "ast",
       "community": 60,
       "community_name": "Nextcalibur.Core.csproj",
       "file_type": "code",
-      "norm_label": "system.diagnostics.eventlog (10.0.16)",
+      "norm_label": "system.diagnostics.eventlog (11.0.1)",
       "source_file": "src/Nextcalibur.Core/Nextcalibur.Core.csproj",
       "source_location": null
     },
@@ -179464,5 +179464,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "a0ff46c2f0d44be8d9e35ca7e07e47fae4a0ce95"
+  "built_at_commit": "a97e2b1b73960ab83893a207c95a4722b18556d3"
 }
