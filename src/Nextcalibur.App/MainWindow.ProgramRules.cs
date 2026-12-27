@@ -268,7 +268,7 @@ public partial class MainWindow
 
         _rulesMaster.Checked += (_, _) => SetRulesMaster(true);
         _rulesMaster.Unchecked += (_, _) => SetRulesMaster(false);
-        _rulesName.DropDownOpened += (_, _) => FillRunningPrograms();
+        _rulesName.DropDownOpened += (_, _) => FillRunningPrograms(_rulesName);
         if (FindName("ProgramRuleAdd") is Button add) add.Click += (_, _) => AddProgramRule();
         WireGameScan();
         RefreshProgramRuleRows();
@@ -312,10 +312,10 @@ public partial class MainWindow
     }
 
     /// <summary>The programs running now with a window, first, then the rest - for picking from rather than typing.</summary>
-    private void FillRunningPrograms()
+    private void FillRunningPrograms(ComboBox? into)
     {
-        if (_rulesName is null) return;
-        var typed = _rulesName.Text;
+        if (into is null) return;
+        var typed = into.Text;
         var withWindow = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
         var others = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var process in System.Diagnostics.Process.GetProcesses())
@@ -328,9 +328,9 @@ public partial class MainWindow
             }
         }
         others.ExceptWith(withWindow);
-        _rulesName.Items.Clear();
-        foreach (var name in withWindow.Concat(others)) _rulesName.Items.Add(name);
-        _rulesName.Text = typed;
+        into.Items.Clear();
+        foreach (var name in withWindow.Concat(others)) into.Items.Add(name);
+        into.Text = typed;
     }
 
     private void AddProgramRule()
@@ -467,6 +467,7 @@ public partial class MainWindow
         row.Children.Add(mode);
 
         var remove = Localized.Tip(IconButton("\uE74D"), () => Strings.Get("S.Rules.Remove"));
+        Localized.Bind(remove, System.Windows.Automation.AutomationProperties.NameProperty, () => Strings.Get("S.Rules.Remove"));
         remove.Click += (_, _) =>
         {
             foreach (var r in rules)

@@ -228,17 +228,7 @@ public partial class MainWindow
                     () => _gpuClock.ReadGraphicsRunningProcessNames()));
             }
 
-            foreach (var r in found)
-            {
-                var minutes = (int)Math.Round(r.For.TotalMinutes);
-                var body = r.OnGpu
-                    ? Strings.Get("S.Runaway.Gpu", r.Name, minutes)
-                    : Strings.Get("S.Runaway.Cpu", r.Name, r.Cores.ToString("0.0"), minutes);
-                Log.Info("runaway", body);
-                if (UserPresence.WouldRatherNotBeDisturbed()) continue;
-                if (!Toasts.TryShow(Strings.Get("S.Runaway.Title"), body, Strings.Get("S.Runaway.TaskManager"), OpenTaskManager))
-                    _tray?.ShowMessage(Strings.Get("S.Runaway.Title"), body);
-            }
+            foreach (var r in found) SayRunaway(r);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {

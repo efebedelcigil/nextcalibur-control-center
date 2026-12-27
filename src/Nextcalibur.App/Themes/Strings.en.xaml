@@ -520,6 +520,11 @@ Answer "No" and this program is not asked about again. The rule can be changed o
     <sys:String x:Key="S.Runaway.Title">A program is heating the machine</sys:String>
     <sys:String x:Key="S.Runaway.Cpu">{0} has kept {1} processor cores busy for {2} minutes without a break, in the background. If it should not be working, close it.</sys:String>
     <sys:String x:Key="S.Runaway.Gpu">{0} has kept the graphics card busy for {1} minutes with nothing on screen needing it. If it should not be working, close it.</sys:String>
+    <sys:String x:Key="S.Runaway.NotThisOne">Not for this program</sys:String>
+    <sys:String x:Key="S.HeatExceptions.Group">Programs heating the machine</sys:String>
+    <sys:String x:Key="S.HeatExceptions.Title">Do not tell me about these</sys:String>
+    <sys:String x:Key="S.HeatExceptions.Desc">No notification when one of these keeps the machine busy in the background. The overheat warning still comes. Windows' own programs are never named.</sys:String>
+    <sys:String x:Key="S.HeatExceptions.Remove">Tell me about it again</sys:String>
     <sys:String x:Key="S.Runaway.TaskManager">Open Task Manager</sys:String>
     <sys:String x:Key="S.Settings.AutoCoolingTitle">Emergency Power Saver</sys:String>
     <sys:String x:Key="S.Settings.AutoCoolingDesc">When the temperature heads for the warning line, the processor is held to Power Saver's speed until it cools.</sys:String>
