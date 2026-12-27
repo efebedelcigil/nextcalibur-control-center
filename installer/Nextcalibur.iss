@@ -439,6 +439,8 @@ begin
     DelTree(ExpandConstant('{app}\packages'), True, True, True);
     DeleteFile(ExpandConstant('{app}\Update.exe'));
     DeleteFile(ExpandConstant('{app}\Nextcalibur.exe'));
+    // Velopack's starter, named after the title since 1.2.158 (the line above: before).
+    DeleteFile(ExpandConstant('{app}\Nextcalibur Control Center.exe'));
     DeleteFile(ExpandConstant('{app}\first-run.ini'));
     DeleteFile(ExpandConstant('{app}\sq.version'));
     RemoveDir(ExpandConstant('{app}'));
