@@ -164,7 +164,7 @@ public static class TestPreflight
     }
 
     /// <summary>A process's image path, or null when it cannot be asked (protected, gone).</summary>
-    private static string? ImagePath(int pid)
+    internal static string? ImagePath(int pid)
     {
         var handle = OpenProcess(ProcessQueryLimitedInformation, false, pid);
         if (handle == IntPtr.Zero) return null;

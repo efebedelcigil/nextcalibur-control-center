@@ -83,20 +83,24 @@ public partial class MainWindow
         stack.Children.Add(new DockPanel { Children = { time, title } });
         stack.Children.Add(body);
 
-        if (notice.ActionText is { } text)
+        var buttons = new System.Windows.Controls.WrapPanel();
+        void AddButton(string? text, bool second)
         {
+            if (text is null) return;
             var button = new Button
             {
-                Content = text, FontSize = 11, Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(0, 7, 0, 0),
-                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                Content = text, FontSize = 11, Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(0, 7, 8, 0),
             };
             button.Click += (_, _) =>
             {
                 NoticesPopup.IsOpen = false;   // what it opens is not under the list
-                Notices.History.Use(notice);
+                Notices.History.Use(notice, second);
             };
-            stack.Children.Add(button);
+            buttons.Children.Add(button);
         }
+        AddButton(notice.ActionText, second: false);
+        AddButton(notice.SecondText, second: true);
+        if (buttons.Children.Count > 0) stack.Children.Add(buttons);
 
         var row = new Border { Child = stack, Padding = new Thickness(14, 9, 14, 10), BorderThickness = new Thickness(0, 1, 0, 0) };
         row.SetResourceReference(Border.BorderBrushProperty, "Line");

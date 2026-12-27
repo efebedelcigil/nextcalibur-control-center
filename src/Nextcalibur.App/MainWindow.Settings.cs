@@ -183,6 +183,7 @@ public partial class MainWindow
         WireCeilingsPage();
         WireNvPower();
         WireIdleLoadPage();
+        WireHeatExceptions();
         _settingsPageWired = true;
         LoadSettingsPage();
     }

@@ -518,6 +518,11 @@
     <sys:String x:Key="S.Runaway.Title">Bir program makineyi ısıtıyor</sys:String>
     <sys:String x:Key="S.Runaway.Cpu">{0}, arka planda {2} dakikadır ara vermeden {1} işlemci çekirdeğini meşgul ediyor. Çalışmaması gerekiyorsa kapatın.</sys:String>
     <sys:String x:Key="S.Runaway.Gpu">{0}, ekranda ona ihtiyaç duyan bir şey yokken {1} dakikadır ekran kartını meşgul ediyor. Çalışmaması gerekiyorsa kapatın.</sys:String>
+    <sys:String x:Key="S.Runaway.NotThisOne">Bu program için uyarma</sys:String>
+    <sys:String x:Key="S.HeatExceptions.Group">Makineyi ısıtan programlar</sys:String>
+    <sys:String x:Key="S.HeatExceptions.Title">Bunlar için uyarma</sys:String>
+    <sys:String x:Key="S.HeatExceptions.Desc">Bunlardan biri arka planda makineyi meşgul ettiğinde bildirim gelmez. Aşırı ısınma uyarısı yine gelir. Windows'un kendi programları hiç anılmaz.</sys:String>
+    <sys:String x:Key="S.HeatExceptions.Remove">Bunun için yeniden uyar</sys:String>
     <sys:String x:Key="S.Runaway.TaskManager">Görev Yöneticisi'ni aç</sys:String>
     <sys:String x:Key="S.Settings.AutoCoolingTitle">Acil Güç Tasarrufu</sys:String>
     <sys:String x:Key="S.Settings.AutoCoolingDesc">Sıcaklık uyarı sınırına giderken işlemci soğuyana kadar Güç Tasarrufu hızında tutulur.</sys:String>

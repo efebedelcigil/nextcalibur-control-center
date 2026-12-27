@@ -132,6 +132,9 @@ public sealed class AppSettings
     /// <summary>Programs the person took out of Efficiency mode: the automatic scan never adds them again.</summary>
     public List<string> EfficiencyModeExcluded { get; set; } = new();
 
+    /// <summary>Programs not to be named when they keep the machine busy in the background: the person's own list.</summary>
+    public List<string> HeatExceptions { get; set; } = new();
+
     /// <summary>"While this program runs, this mode" - off until switched on; see <see cref="Power.ProgramRules"/>.</summary>
     public bool ProgramRulesEnabled { get; set; }
 
@@ -439,6 +442,9 @@ public sealed class AppSettings
         settings.EfficiencyModeExcluded = (settings.EfficiencyModeExcluded ?? new())
             .Select(Power.ProgramRules.Normalise).OfType<string>()
             .Distinct(StringComparer.OrdinalIgnoreCase).Take(200).ToList();
+        settings.HeatExceptions = (settings.HeatExceptions ?? new())
+            .Select(Power.ProgramRules.Normalise).OfType<string>()
+            .Distinct(StringComparer.OrdinalIgnoreCase).Take(100).ToList();
         settings.FrequencyLimitsMhz = (settings.FrequencyLimitsMhz ?? new())
             .Where(kv => Enum.TryParse<Power.SystemMode>(kv.Key, out var m) && m != Power.SystemMode.Office)
             .ToDictionary(kv => kv.Key, kv => Power.ModeProfile.ClampFrequency(kv.Value));

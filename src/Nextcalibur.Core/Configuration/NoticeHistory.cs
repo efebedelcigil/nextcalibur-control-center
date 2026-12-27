@@ -25,6 +25,10 @@ public sealed class NoticeHistory
         /// <summary>The notification's button; null when it had none, or once it has been used.</summary>
         public string? ActionText { get; internal set; }
         internal Action? Action { get; set; }
+
+        /// <summary>A second button beside the first; using either uses both.</summary>
+        public string? SecondText { get; internal set; }
+        internal Action? Second { get; set; }
     }
 
     /// <summary>Raised on whichever thread changed the list.</summary>
@@ -34,7 +38,8 @@ public sealed class NoticeHistory
 
     public IReadOnlyList<Notice> Items { get { lock (_lock) return [.. _items]; } }
 
-    public Notice Add(string title, string body, string? actionText = null, Action? action = null, DateTimeOffset? at = null)
+    public Notice Add(string title, string body, string? actionText = null, Action? action = null, DateTimeOffset? at = null,
+        string? secondText = null, Action? second = null)
     {
         Notice notice;
         lock (_lock)
@@ -49,6 +54,8 @@ public sealed class NoticeHistory
                 Times = (again?.Times ?? 0) + 1,
                 ActionText = action is null ? null : actionText,
                 Action = action,
+                SecondText = second is null ? null : secondText,
+                Second = second,
             };
             _items.Insert(0, notice);
             if (_items.Count > Most) _items.RemoveRange(Most, _items.Count - Most);
@@ -61,14 +68,14 @@ public sealed class NoticeHistory
     /// Runs the notice's button, once: pressed in the notification or in the
     /// window, it is gone from both. False when it had been used already.
     /// </summary>
-    public bool Use(Notice notice)
+    public bool Use(Notice notice, bool second = false)
     {
         Action? action;
         lock (_lock)
         {
-            action = notice.Action;
-            notice.Action = null;
-            notice.ActionText = null;
+            action = second ? notice.Second : notice.Action;
+            notice.Action = notice.Second = null;
+            notice.ActionText = notice.SecondText = null;
             notice.Read = true;
         }
         if (action is null) return false;

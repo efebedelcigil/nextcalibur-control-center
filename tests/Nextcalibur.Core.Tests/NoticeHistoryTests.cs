@@ -57,6 +57,21 @@ public class NoticeHistoryTests
     }
 
     [Fact]
+    public void Of_two_buttons_one_press_uses_both()
+    {
+        var history = new NoticeHistory();
+        var pressed = "";
+        var notice = history.Add("t", "b", "One", () => pressed += "1", secondText: "Two", second: () => pressed += "2");
+        Assert.Equal("Two", notice.SecondText);
+
+        Assert.True(history.Use(notice, second: true));
+        Assert.False(history.Use(notice));
+        Assert.Equal("2", pressed);
+        Assert.Null(notice.ActionText);
+        Assert.Null(notice.SecondText);
+    }
+
+    [Fact]
     public void The_list_is_bounded_and_clears()
     {
         var history = new NoticeHistory();
