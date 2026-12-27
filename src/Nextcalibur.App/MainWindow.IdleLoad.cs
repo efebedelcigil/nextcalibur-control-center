@@ -20,7 +20,8 @@ namespace Nextcalibur.App;
 /// machine for a few minutes and nothing is full screen, a five-second scan
 /// on a low-priority thread; a background program busy on two such scans in
 /// a row is put into Efficiency mode (<see cref="IdleLoadPicker"/>) - never one
-/// with a window or doing real work, and out again as soon as it opens one. One
+/// with a window or doing real work, and out again as soon as it opens one.
+/// Only in Power Saver and Balanced, and on battery in any mode. One
 /// the person unticks is never added again.
 /// </summary>
 public partial class MainWindow
@@ -37,6 +38,9 @@ public partial class MainWindow
     private DateTime _autoScannedAt = DateTime.MinValue;
     private bool _autoScanRunning;
     private DateTime _efficiencyAppliedAt = DateTime.MinValue;
+
+    /// <summary>Whether the automatic picks are in force; null until the mode is first known.</summary>
+    private bool? _autoPicksApply;
 
     private void WireIdleLoadPage()
     {
@@ -174,13 +178,31 @@ public partial class MainWindow
 
         // During a game nothing new is looked for; what is already set stays set.
         if (NoticeGate.ShouldWait) return;
-        foreach (var program in _settings.EfficiencyModePrograms) EfficiencyMode.SetByName(program, true);
+        foreach (var program in _settings.EfficiencyModePrograms)
+            if (_autoPicksApply == true || !_settings.EfficiencyModeAutoAdded.Contains(program, StringComparer.OrdinalIgnoreCase))
+                EfficiencyMode.SetByName(program, true);
+    }
+
+    /// <summary>
+    /// After every change of mode or of the power source: into Gaming or
+    /// Performance on the charger, what the scan added runs at full speed at
+    /// once - it stays on the list, and is slowed again back in a saving mode.
+    /// </summary>
+    private void MatchAutoPicksToMode()
+    {
+        var apply = IdleLoadPicker.AppliesIn(_currentMode, _onBattery);
+        if (apply == _autoPicksApply) return;
+        _autoPicksApply = apply;
+        _efficiencyAppliedAt = DateTime.MinValue;
+        if (apply || _settings.EfficiencyModeAutoAdded.Count == 0) return;
+        foreach (var program in _settings.EfficiencyModeAutoAdded) EfficiencyMode.SetByName(program, false);
+        Log.Info("idle-load", $"{_currentMode?.ToString() ?? "No"} mode, plugged in: the automatic picks run at full speed");
     }
 
     /// <summary>From the slow timer: the automatic scan, when it is time and nobody is using the machine.</summary>
     private async void AutoEfficiencyTick()
     {
-        if (!_settings.EfficiencyModeAuto || _autoScanRunning || CeilingTestRunning) return;
+        if (!_settings.EfficiencyModeAuto || _autoPicksApply != true || _autoScanRunning || CeilingTestRunning) return;
         if (DateTime.UtcNow - _autoScannedAt < AutoScanEvery) return;
         if (UserPresence.SinceLastInput() < AutoScanAfterIdle || NoticeGate.ShouldWait || _cooling.Engaged) return;
 
@@ -197,7 +219,7 @@ public partial class MainWindow
                 finally { Thread.CurrentThread.Priority = ThreadPriority.Normal; }
             });
             // Someone came back during the five seconds: what was measured was them.
-            if (UserPresence.SinceLastInput() < TimeSpan.FromSeconds(10)) return;
+            if (UserPresence.SinceLastInput() < TimeSpan.FromSeconds(10) || _autoPicksApply != true) return;
 
             var previous = DateTime.UtcNow - _autoScanPreviousAt <= AutoScanEvery * 2.5 ? _autoScanPrevious : [];
             var picked = IdleLoadPicker.Choose(previous, now, _settings.EfficiencyModePrograms, _settings.EfficiencyModeExcluded);

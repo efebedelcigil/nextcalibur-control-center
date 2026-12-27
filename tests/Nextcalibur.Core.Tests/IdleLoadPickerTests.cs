@@ -1,4 +1,5 @@
 ﻿using Nextcalibur.Core.Hardware;
+using Nextcalibur.Core.Power;
 using Xunit;
 
 namespace Nextcalibur.Core.Tests;
@@ -11,6 +12,17 @@ public class IdleLoadPickerTests
     [Fact]
     public void Busy_on_two_scans_in_a_row_is_picked() =>
         Assert.Equal(["Updater"], IdleLoadPicker.Choose([Bg("Updater", 2)], [Bg("Updater", 3)], [], []));
+
+    [Theory]
+    [InlineData(SystemMode.Office, false, true)]
+    [InlineData(SystemMode.Balanced, false, true)]
+    [InlineData(SystemMode.Gaming, false, false)]
+    [InlineData(SystemMode.Performance, false, false)]
+    [InlineData(null, false, false)]
+    [InlineData(SystemMode.Gaming, true, true)]
+    [InlineData(null, true, true)]
+    public void Works_in_the_saving_modes_and_on_battery(SystemMode? mode, bool onBattery, bool works) =>
+        Assert.Equal(works, IdleLoadPicker.AppliesIn(mode, onBattery));
 
     [Fact]
     public void Busy_once_is_not() =>
