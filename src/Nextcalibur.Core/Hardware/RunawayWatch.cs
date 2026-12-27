@@ -42,6 +42,17 @@ public sealed class RunawayWatch
     private static readonly TimeSpan Gap = TimeSpan.FromMinutes(3.5);
     private static readonly TimeSpan NotAgainWithin = TimeSpan.FromHours(6);
 
+    /// <summary>
+    /// Windows' own work that cannot be closed and must not be: a Defender
+    /// scan, an update being installed, the search index. "If it should not
+    /// be working, close it" is wrong advice for these (27 December 2026: said
+    /// of MsMpEng).
+    /// </summary>
+    private static readonly HashSet<string> NotForClosing = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "MsMpEng", "MpDefenderCoreService", "MpCmdRun", "TiWorker", "TrustedInstaller", "MoUsoCoreWorker", "SearchIndexer",
+    };
+
     private sealed class Track
     {
         public required string Name { get; init; }
@@ -79,7 +90,7 @@ public sealed class RunawayWatch
                 var cores = (cpu - before) / elapsed.TotalMilliseconds;
 
                 if (cores < BusyCores || key.Pid == foregroundPid || key.Pid == Environment.ProcessId
-                    || handledElsewhere.Contains(name))
+                    || handledElsewhere.Contains(name) || NotForClosing.Contains(name))
                 {
                     _tracks.Remove(key);
                     continue;

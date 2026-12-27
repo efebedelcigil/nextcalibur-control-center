@@ -93,6 +93,13 @@ public sealed class AppSettings
     /// </summary>
     public bool EfficiencyModeAuto { get; set; }
 
+    /// <summary>
+    /// The rules the automatic scan picked by. Below 1 they were wrong - a
+    /// browser and a computation in use were slowed down - so what it had
+    /// added is taken out once, and found again by the new rules if it fits.
+    /// </summary>
+    public int EfficiencyModeAutoRules { get; set; }
+
     /// <summary>Of <see cref="EfficiencyModePrograms"/>, the ones the automatic scan added (shown as such).</summary>
     public List<string> EfficiencyModeAutoAdded { get; set; } = new();
 
