@@ -54,9 +54,11 @@ WizardStyle=modern
 WizardSizePercent=110
 Compression=lzma2/ultra64
 SolidCompression=yes
-; The person picks the language first, and the wizard, the notice and the
-; installed application's first words follow it.
-ShowLanguageDialog=yes
+; Windows' own language, asked only when it is neither of ours; the wizard, the
+; notice and the installed application's first words follow it. The question
+; opens before any script code and cannot be given an icon: it showed a blank
+; one on the taskbar (the owner's choice, 28 December 2026).
+ShowLanguageDialog=auto
 
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl"; InfoBeforeFile: "notice-en.txt"
