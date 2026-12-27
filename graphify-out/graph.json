@@ -65386,12 +65386,12 @@
     },
     {
       "id": "nuget_system_management",
-      "label": "System.Management (10.0.16)",
+      "label": "System.Management (11.0.1)",
       "_origin": "ast",
       "community": 60,
       "community_name": "Nextcalibur.Core.csproj",
       "file_type": "code",
-      "norm_label": "system.management (10.0.16)",
+      "norm_label": "system.management (11.0.1)",
       "source_file": "src/Nextcalibur.Core/Nextcalibur.Core.csproj",
       "source_location": null
     },
@@ -179464,5 +179464,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "a97e2b1b73960ab83893a207c95a4722b18556d3"
+  "built_at_commit": "f99f7d3bb234414e155458bd665b7625ab5cbcae"
 }

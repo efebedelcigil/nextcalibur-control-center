@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a97e2b1b`
+- Built from commit: `f99f7d3b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -491,7 +491,7 @@ Nodes (22): DateTime, List, MachineScanRecord, BiosDate, BiosRelease, BiosVendor
 
 ### Community 60 - "Nextcalibur.Core.csproj"
 Cohesion: 0.11
-Nodes (14): net10.0-windows10.0.19041.0, Microsoft.NET.Test.Sdk (18.13.0), System.Diagnostics.EventLog (11.0.1), System.Management (10.0.16), Velopack (1.2.161), xunit (2.9.3), xunit.runner.visualstudio (4.0.2), Microsoft.NET.Sdk (+6 more)
+Nodes (14): net10.0-windows10.0.19041.0, Microsoft.NET.Test.Sdk (18.13.0), System.Diagnostics.EventLog (11.0.1), System.Management (11.0.1), Velopack (1.2.161), xunit (2.9.3), xunit.runner.visualstudio (4.0.2), Microsoft.NET.Sdk (+6 more)
 
 ### Community 61 - "DevicePowerSaving"
 Cohesion: 0.20
