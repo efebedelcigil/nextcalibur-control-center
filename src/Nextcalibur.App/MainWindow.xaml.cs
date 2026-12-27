@@ -201,6 +201,7 @@ public partial class MainWindow : Window
         {
             if (e.NewValue is true)
             {
+                _letGo = false;
                 KeepOnScreen();
                 RefreshLightingFromHardware();
                 TryShowDeferredOverheat();
@@ -715,6 +716,7 @@ public partial class MainWindow : Window
         KeepMinimiseBox();
         if (WindowState != WindowState.Minimized)
         {
+            _letGo = false;
             TryShowDeferredOverheat();
         }
         else
@@ -734,7 +736,10 @@ public partial class MainWindow : Window
         if (!ReadingsAreOnScreen())
         {
             _timer.Stop();
-            TrimWorkingSet();
+            // Only with no window: this also runs on the Lighting and Settings
+            // pages, where nothing is sampled but somebody is looking, and
+            // giving back pages that are in use only means reading them again.
+            if (!IsVisible || WindowState == WindowState.Minimized) LetGoWhenHidden();
         }
         else if (_thermal is not null && !_timer.IsEnabled)
         {
@@ -982,6 +987,26 @@ public partial class MainWindow : Window
         GC.WaitForPendingFinalizers();
         GC.Collect(1, GCCollectionMode.Forced, blocking: true, compacting: false);
 
+        TrimWorkingSet();
+    }
+
+    /// <summary>Set once a whole collection has been made for this time out of sight.</summary>
+    private bool _letGo;
+
+    /// <summary>
+    /// Once each time the window goes: everything the pages left behind, the
+    /// memory handed back to Windows. Unlike <see cref="ReclaimWhileIdle"/> the
+    /// whole heap, which is worth its 30 ms exactly here - a page visited leaves
+    /// old objects behind, and hidden there may be no other collection for hours
+    /// (measured 28 December 2026: 11 MB, 20 MB with every page visited).
+    /// </summary>
+    private void LetGoWhenHidden()
+    {
+        if (!_letGo)
+        {
+            _letGo = true;
+            GC.Collect(2, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+        }
         TrimWorkingSet();
     }
 
