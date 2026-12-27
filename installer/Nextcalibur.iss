@@ -480,6 +480,41 @@ begin
          or FileExists(ExpandConstant('{commonpf}\NVIDIA Corporation\NVSMI\nvml.dll'));
 end;
 
+// The questions asked before the wizard exists have no window to take an icon
+// from, and showed a blank one on the taskbar (seen by the owner, 28 December
+// 2026). A message box cannot be reached while it waits, so a timer gives it
+// the icon of this file; the timer runs only while the box is open.
+function SetTimer(Wnd: HWND; Id, Elapse, Func: Longword): Longword; external 'SetTimer@user32.dll stdcall';
+function KillTimer(Wnd: HWND; Id: Longword): BOOL; external 'KillTimer@user32.dll stdcall';
+function GetActiveWindow: HWND; external 'GetActiveWindow@user32.dll stdcall';
+function ExtractIconEx(FileName: String; Index: Integer; var Large, Small: Longword; Count: Longword): Longword; external 'ExtractIconExW@shell32.dll stdcall';
+
+var
+  IconLarge, IconSmall: Longword;
+
+procedure GiveBoxIcon(Wnd: HWND; Msg, Id, Time: Longword);
+var
+  Box: HWND;
+begin
+  Box := GetActiveWindow;
+  if Box = 0 then exit;
+  SendMessage(Box, $80 { WM_SETICON }, 1, IconLarge);
+  SendMessage(Box, $80, 0, IconSmall);
+end;
+
+function FirstMsgBox(const Text: String; Kind: TMsgBoxType; Buttons: Integer): Integer;
+var
+  Timer: Longword;
+begin
+  if IconLarge = 0 then ExtractIconEx(ExpandConstant('{srcexe}'), 0, IconLarge, IconSmall, 1);
+  Timer := SetTimer(0, 0, 50, CreateCallback(@GiveBoxIcon));
+  try
+    Result := MsgBox(Text, Kind, Buttons);
+  finally
+    KillTimer(0, Timer);
+  end;
+end;
+
 function InitializeSetup(): Boolean;
 var
   Where, Version: String;
@@ -490,7 +525,7 @@ begin
   // no NVIDIA driver and never will; nothing else should pass it.
   if (not NvidiaDriverPresent) and (ExpandConstant('{param:skipnvidia|0}') <> '1') then
   begin
-    MsgBox(CustomMessage('NoNvidiaDriver'), mbError, MB_OK);
+    FirstMsgBox(CustomMessage('NoNvidiaDriver'), mbError, MB_OK);
     Result := False;
     exit;
   end;
@@ -504,7 +539,7 @@ begin
     if not RegQueryStringValue(HKLM, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{7C1E2B3A-3B6E-4C1B-9A55-0F2D6A6C9E01}_is1', 'DisplayVersion', Version) then
       if not RegQueryStringValue(HKLM, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\Nextcalibur', 'DisplayVersion', Version) then
         RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\Nextcalibur', 'DisplayVersion', Version);
-    if MsgBox(FmtMessage(CustomMessage('AlreadyInstalledRepair'), [Version, Where]), mbConfirmation, MB_YESNO) = IDYES then
+    if FirstMsgBox(FmtMessage(CustomMessage('AlreadyInstalledRepair'), [Version, Where]), mbConfirmation, MB_YESNO) = IDYES then
       RepairDir := Where
     else
       Result := False;
