@@ -249,8 +249,10 @@ public partial class App : Application
 
         // Velopack takes over the process during install, update and uninstall
         // hooks, so this must run before any UI is created.
+        var afterUpdate = false;
         VelopackApp.Build()
             .OnFirstRun(_ => FirstRun())
+            .OnRestarted(_ => afterUpdate = true)
             .OnBeforeUninstallFastCallback(_ => CleanUpOnUninstall())
             .Run();
 
@@ -268,6 +270,10 @@ public partial class App : Application
             WakeRunningInstance();
             return;
         }
+
+        if (!args.Contains("--tray", StringComparer.OrdinalIgnoreCase)
+            && !args.Contains(UpdateService.StayHiddenArgument, StringComparer.OrdinalIgnoreCase))
+            StartingNotice.Begin(atOnce: afterUpdate, dark: new ThemeService { Preference = AppSettings.Load().Theme }.Resolved != Theme.Light);
 
         // Once, what earlier versions left in the profile is carried over
         // into the protected folder. See Security.ProtectedStore.
@@ -352,6 +358,7 @@ public partial class App : Application
             else if (faultsThisMinute == 6)
                 Log.Error("ui", "More of the same this minute; not logging each");
 
+            StartingNotice.Done();
             if (faultsThisMinute == 1)
                 Dialogs.Warn(Strings.Get("S.Fault.Title"),
                     Strings.Get("S.Fault.Body") + Environment.NewLine + Environment.NewLine + e.Exception.Message);
@@ -359,6 +366,7 @@ public partial class App : Application
         };
         ListenForWakeRequests(app);
         app.Run();
+        StartingNotice.Done();
         CrashGuard.End();
 
         _instanceLock?.ReleaseMutex();
