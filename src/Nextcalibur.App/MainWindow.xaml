@@ -556,8 +556,8 @@
                         BorderThickness="1" CornerRadius="6" SnapsToDevicePixels="True">
                     <DockPanel>
                         <DockPanel DockPanel.Dock="Top" Margin="14,9,10,9" MinHeight="24">
-                            <Button x:Name="NoticesClearButton" DockPanel.Dock="Right" Style="{DynamicResource DialogSecondaryButton}"
-                                    FontSize="11" Padding="10,3" MinWidth="0" Click="OnNoticesClear"
+                            <Button x:Name="NoticesClearButton" DockPanel.Dock="Right"
+                                    FontSize="11" Padding="10,3" Click="OnNoticesClear"
                                     Content="{DynamicResource S.Notices.Clear}" />
                             <TextBlock Text="{DynamicResource S.Caption.Notices}" Style="{DynamicResource StatusTextStyle}"
                                        Foreground="{DynamicResource Ink}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" />
