@@ -160,7 +160,9 @@ public static class Integrity
         // is prompted at every start and has its own guard.
         if (InstallFolderGuard.IsUnderProgramFiles(root))
         {
-            foreach (var path in new[] { root, folder, executablePath, Path.Combine(root, "Update.exe"), Path.Combine(root, "Nextcalibur.exe") })
+            foreach (var path in new[] { root, folder, executablePath, Path.Combine(root, "Update.exe"),
+                         // Velopack's starter: by the program's name before 1.2.158, by the title since.
+                         Path.Combine(root, "Nextcalibur.exe"), Path.Combine(root, "Nextcalibur Control Center.exe") })
             {
                 if (!File.Exists(path) && !Directory.Exists(path)) continue;
                 if (!InstallFolderGuard.WritableByOthers(path)) continue;
