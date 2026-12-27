@@ -19,12 +19,12 @@ namespace Nextcalibur.Core.Power;
 ///   given <see cref="ModeProfile"/>'s processor settings: the floor, both
 ///   processor classes' ceilings, boost, energy preference, scheduling and
 ///   cooling policy. Each original is kept so uninstall can put it back.
-/// - <b>The display that never sleeps.</b> The vendor's Gaming plan turns
-///   the display off "never" when plugged in (found 14 October 2026): an
-///   external monitor switched off at its button stays lit as far as Windows
-///   knows, and the graphics card keeps sending it frames. Set once to
-///   <see cref="DisplayOffSeconds"/>; a "never" chosen later in Windows'
-///   Settings is the owner's and is left alone.
+/// - <b>Not the display's or the sleep's time.</b> Until 0.7.3 a "never" was
+///   set to ten minutes once per plan. On a new installation of Windows it did
+///   that to times the person had chosen, and then said something else had
+///   (4 November 2026). They are the person's: Settings offers recommended
+///   ones, nothing sets them by itself. What it changed is still put back at
+///   uninstall, if it is still as it was set.
 /// - <b>Cooling.</b> While the processor stays over its warning line the
 ///   active plan's ceiling is lowered to Power Saver's 90% - the boost off - and put back
 ///   when it has cooled. The value it replaced is kept under
@@ -40,8 +40,8 @@ public static class PlanTuning
     public static readonly Guid SubVideo = new("7516b95f-f776-4464-8c53-06167f40cc99");
     public static readonly Guid VideoIdle = new("3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e");
 
-    /// <summary>What a "never" display timeout is set to: ten minutes.</summary>
-    public const int DisplayOffSeconds = 600;
+    /// <summary>What versions up to 0.7.3 set a "never" display timeout to.</summary>
+    private const int DisplayOffSeconds = 600;
 
     /// <summary>The group a setting lives in: the processor's, but for the display and sleep timeouts and the USB and wireless savings.</summary>
     private static Guid SubgroupOf(Guid setting) =>
@@ -175,6 +175,12 @@ public static class PlanTuning
         foreach (var (setting, marker) in Repairs)
         foreach (var (plan, original) in MarkedPlans(marker))
         {
+            // A display time chosen since is the person's: only our own value is undone.
+            if (setting == VideoIdle && Read(plan, setting) is { Ac: not DisplayOffSeconds })
+            {
+                Unmark(plan, marker);
+                continue;
+            }
             // A plan of ours is removed before this runs: nothing to put back.
             if (Read(plan, setting) is null || Write(plan, setting, original)) Unmark(plan, marker);
         }
@@ -209,21 +215,6 @@ public static class PlanTuning
             if (Write(plan, setting, target)) changed.Add(setting);
         }
         return changed;
-    }
-
-    /// <summary>
-    /// Gives a plan whose display never turns off when plugged in a timeout
-    /// of <see cref="DisplayOffSeconds"/>, once: with the original kept,
-    /// a later "never" is somebody's choice. True when it was changed.
-    /// </summary>
-    public static bool RepairNeverOffDisplay(Guid plan)
-    {
-        if (MarkedPlans(DisplayMarker).Any(m => m.Plan == plan)) return false;
-        if (Read(plan, VideoIdle) is not { Ac: 0 } current) return false;
-        if (!Mark(plan, DisplayMarker, current)) return false;
-        if (Write(plan, VideoIdle, current with { Ac = DisplayOffSeconds })) return true;
-        Unmark(plan, DisplayMarker);
-        return false;
     }
 
     // ---------------------------------------------------------------- cooling

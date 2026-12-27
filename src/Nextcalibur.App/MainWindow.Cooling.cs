@@ -47,11 +47,6 @@ public partial class MainWindow
             foreach (var mode in SystemModes.InOrder)
             {
                 if (SystemModeService.PlanFor(mode) is not { } plan) continue;
-                if (PlanTuning.RepairNeverOffDisplay(plan.Plan))
-                {
-                    Log.Info("power", $"{mode} plan's display timeout was never; set to {PlanTuning.DisplayOffSeconds / 60} minutes");
-                    Audit("plan-display-timeout", "done-automatically", ("mode", mode.ToString()), ("to", PlanTuning.DisplayOffSeconds));
-                }
                 var changed = PlanTuning.ApplyProfile(mode, plan.Plan, baseline, _settings.LimitsFor(mode));
                 NoteCeilingsPutBack(mode, changed);
                 if (changed.Count == 0) continue;
